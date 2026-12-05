@@ -1,0 +1,220 @@
+A1-a) I have loss function 
+L(w,b)=1/N { (yi - yi_hat)²
+Where yi_hat = w*xi + b so L is nothing but 
+L(w,b) =1/N {(yi - w*xi -b )² 
+
+Outer function considering u = yi-w*xi-b
+dL/du = u² = 2u = 2(yi - w*xi -b) 
+
+Now with inner function 
+du/dw = yi - w*xi - b = 0 - 1*xi - 0 = -xi 
+
+Multiplying both term 
+dL/dw = dL/du * du/dw 
+= 1/N { 2(yi - w*xi -b) * -xi = 1/N { -2xi (yi - w*xi -b) 
+
+Now with respect to b , the outer derivative is same 
+du/db = yi - wxi -b = 0 - 0 -1 
+dL/db = dL/du * du/db 
+            = 2(yi -w*xi -b) * -1 = -2(yi - w*xi -b) 
+            = -2/n Σ( yi -w*xi -b) 
+
+A1-b) Didn't t understand 
+
+A1-C)data x = [1, 2, 3], y = [2, 4, 5], at w = 1, b = 0
+Y^= x*w+b
+Y^1  = 1*1 + 0 = 1
+Y^2 = 2*1 + 0 = 2
+Y^3 = 3*1 + 0 = 3 
+(Y-Y^ )²= (2-1)² + (4-2)²+(5-3) ²
+         =(1)²+(2)²+(2) ²
+         = 1+4+4 = 9
+MSE = 1/N Σ (Y-Y^)² = 9/3 = 3 
+
+dL/dw =  1/N { -2xi (yi - w*xi -b) 
+             = Calculating -2xi (yi - w*xi -b) for every data point 
+             = -2*1 (2- 1*1-0) =>-2 (2 -1) =>-2
+             = -2*2 (4 - 1*2 - 0)=> -4(4-2)=> -4*2=>-8
+             = -2*3 (5- 1*3 -0)=> -6(2) =-12 
+             = 1/ 3 Σ -2+-8+-12 
+             =1/3  Σ -2-8-12 = 1/3 * -22 = -22/3 =-7.33
+
+w_new = w_old - LR*dL/dw
+             = 1 - 0.1 *-7.33 = 1 - (-0.733) = 1+0.733 = 1.733
+
+dL/db = -2/n Σ (yi - (w*xi+b) ; w*xi+b is y^
+            = -2/n Σ (yi - y^) 
+            = -2/3 Σ 1+2+2 
+            = -2/3*5 = -3.33 
+
+We have to increase the w cause from 1 to 1.7 because we take step in the opposite direction of w .
+
+A2-a) sigma(z) = 1/1 + e^-z= (1 + e^-z)^-1
+
+
+sigma(z) = -1(1+e^-z)^-2 * d/dz(1+e^-z)
+                 = -(1+e^-z)^-2 * (e^-z) 
+                 = e^-z / (1+e^-z)² 
+                 = e^-z / (1+e^-z) * 1 / (1+e^-z)
+                 = e^-z / (1+e^-z) * sigma(z) 
+                 = (1+e^-z) -1 / (1+e^-z) * sigma(z) 
+                 = 1- 1/1+e^-z * sigma(z)
+                 = 1- sigma(z) * sigma(z) 
+                 = (1-p) * p
+A2-b) dL/dz
+ℓ = −[ y·log(p) + (1 − y)·log(1 − p) ]
+dL/dp = -(y * 1/p + (1-y) * 1/(1-p)) 
+            = -(y/p + (1-y)/(1-p) ) 
+            = -(y(1-p) + p(1-y)) / p(1-p)
+            = -(y-yp + p-py) / p(1-p) 
+            = -(y+ p) /p(1-p) 
+            = p-y / p(1-p) 
+dp/dz = (1-p) * p 
+dL/dz= dL/dp * dp/dz
+           = p-y / p(1-p) * (1-p)*p 
+           = p-y 
+
+A2-c) x = 2,-1 ; w = 0.5 , 1 ; b=0 ; y= 1 
+Z = w1*x1 + w2*x2 + b 
+    = 0.5*2 + 1*-1  + 0 
+    = 1 -1 + 0 = 0 
+P(z) = 1/(1+e^-0) = 0.5 
+dL/dz = p - y = 0.5 - 1 = -0.5 
+
+dL/dw = dL/dz * x = -0.5 * [2,-1] = [-1,0.5]
+
+B1-a) accuracy= TP+TN/ N = 160+9500/10,000
+                            = 9660/10,000 = 0.966
+Precision = TP / TP+FP = 160 / 160+300 = 160 / 460 
+                 = 0.3478 
+Recall = TP / TP+FN = 160/160+40 = 160/200 = 8/10 
+            = 0.80
+
+F1 = 2* precision* recall / precison + recall 
+     = 2*0.3478*0.80 / 0.3478+0.80 
+     = 0.4848 
+
+Specificity = TN / TN+FP 
+                    = 9500 / 9500 + 300 
+                    = 9500 / 9800 = 95/98 = 0.9694 
+
+B1-b) Baseline Accuracy: A trivial model predicting "legit" for all transactions achieves 
+9800/10000 = 98.0% accuracy.
+What the comparison tells you: Because the dataset is heavily imbalanced (98% legit vs. 2% fraud), raw accuracy is misleading—your model's 96.6% accuracy actually looks worse than a useless classifier that catches zero fraud, since 300 false positives reduce overall accuracy more than catching 160 frauds improves it.
+What to report instead: Report class-specific and imbalance-aware metrics such as Precision, Recall, F1 score, and PR-AUC (Precision-Recall Area Under the Curve) (or a cost-weighted loss) that directly measure minority-class detection and false-alarm rates.
+
+B2- (a) First-stage cancer screening:
+Optimise: Recall (or minimize False Negatives).
+Justification: Missing an actual cancer case (False Negative) can delay life-saving treatment and prove fatal, whereas a false alarm (False Positive) only incurs the minor cost and temporary anxiety of a confirmatory biopsy.
+
+(b) CEO inbox spam filter (auto-delete):
+Optimise: Precision (or minimize False Positives).
+Justification: Permanently deleting an important executive email (False Positive) carries a severe business cost, whereas letting an occasional spam message into the inbox (False Negative) only causes minor reading annoyance.
+
+B3- (a)  ROC-AUC measures how well a binary classification model separates positive cases from negative cases across all possible classification thresholds. 
+
+(b) Optimal Threshold Selection (
+Looking at the table, thresholds 0.2 (TPR= 0.91) and 0.1 (TPR = 0.97) achieve recall > 0.90. Between them, threshold 0.2 achieves the lowest false-positive rate (FPR= 0.24 vs. 0.45).
+                    
+
+(C)Out of 100,000 total cases at 1% positive prevalence:
+Actual Positives (P): 100,000 * 0.01 = 1,000
+Actual Negatives (N): 100,000 - 1,000 = 99,000
+
+At threshold 0.2 (TPR = 0.91, FPR = 0.24):
+1) True Positive TPR * P = 0.91 * 100 = 910 
+2) False Positives FPR * N = 0.24 * 99,000 = 23760
+3) precision = TP / TP+FP = 910 / 910+ 23760 = 0.0369 
+4) What this says about ROC-AUC alone: Because TPR and FPR normalize separately by total positives (P) and total negatives (N), ROC-AUC is invariant to class prevalence—meaning a model can appear strong on ROC while generating an overwhelming number of false alarms (23,760 false positives vs. 910 true positives, or  ~ 26 false alarms per true positive) when the negative class is 99 times larger.
+
+B4) 1. Data leakage from scaling before splitting (Step 2)
+Problem: Fitting StandardScaler on the whole dataset lets the mean and variance of the validation rows leak into the training rows.
+Fix: Split the data first, then fit the scaler only on the training fold and use it to transform the validation fold (e.g., using a Pipeline).
+
+2. Target leakage in city encoding (Step 3)
+Problem: Computing each city's average churn rate across all rows uses the target labels (churn) from the validation set to create a feature for the training set.
+Fix: Compute target encoding only inside each training fold using only the training labels, and apply a smoothing factor for rare cities.
+
+3. Future / Post-outcome target leakage (Step 4)
+Problem: days_until_account_closed reveals future information that only exists after a customer decides to cancel, which you won't know when predicting churn in real life.
+Fix: Remove days_until_account_closed completely and only use historical data available before the prediction date.
+
+4. Random shuffling across customers and time (Steps 1 & 5)
+Problem: Shuffling monthly rows puts the same customer—and future months—into both training and validation folds, making the model memorize customers instead of predicting future churn.
+Fix: Split the data by time (train on earlier months, test on later months) and keep all rows of the same customer in the same fold (GroupKFold).
+
+============== Section C ==============
+C1 => 
+M1: High Bias (Underfitting) 
+Evidence: Both training accuracy (0.853) and validation accuracy (0.848) plateau early at a relatively low ceiling with almost zero gap between them (0.005 at 800 rows), and validation performance stays completely flat from 80 to 800 rows (0.847 \rightarrow 0.848).
+Concrete Next Step: Increase model capacity—switch to a more expressive model family (e.g., gradient boosted trees or a deeper neural network), add non-linear/interaction features, or reduce regularization strength.
+Would more data help? No. Because validation accuracy has already flattened at 80 rows and matches training accuracy, adding more rows will not raise the ceiling.
+
+M2: High Variance (Overfitting) 
+Evidence: Training accuracy is pinned at 1.000 across all sample sizes while validation accuracy is dramatically lower (0.593 to 0.686), leaving a massive generalization gap (0.314 at 800 rows).
+Concrete Next Step: Constrain model complexity—apply stronger regularization (L1,L2, dropout), prune tree depth / increase min_samples_leaf, or perform feature selection to cut noisy features.
+Would more data help? Yes, moderately—though it is plateauing. Validation accuracy rose from 0.593 to 0.685 between 80 and 400 rows, showing sensitivity to sample size, though the curve is flattening between 400 (0.685) and 800 (0.686), so combining more data with regularization is best.
+
+M3: Good Fit 
+Evidence: Both training (0.941) and validation (0.938) accuracies converge to a high score with a negligible generalization gap (0.003 at 800 rows), and validation performance stabilizes cleanly after 200 rows.
+Concrete Next Step: Lock in the model architecture, tune the classification threshold or hyperparameters slightly on a held-out test set, and proceed toward deployment and monitoring.
+
+M4: Something Else — Data Leakage
+Evidence: Achieving 1.000 training accuracy and 0.998–1.000 validation accuracy with as few as 80 rows is a classic red flag for target/data leakage (e.g., an ID column, post-outcome feature, or preprocessing fit before CV), unless the underlying task is a purely deterministic rule-based problem.
+Concrete Next Step: Audit the pipeline and feature importances immediately—inspect top-weighted features for post-outcome proxies, verify that all scalers/encoders are fit strictly inside each CV fold, and check for duplicate rows across splits.
+
+C=> 2 
+(a) Optimal Choice of alpha 
+Choice: alpha = 0.0316.
+Why: It achieves the lowest cross-validation MSE (0.1384) across the entire grid while maintaining a very low training MSE (0.0177), striking the best balance between fitting the underlying signal and controlling polynomial overfitting.
+
+(b) Bias–Variance Behavior at Extremes 
+At alpha = 0.000001 (High Variance / Overfitting):
+With virtually no L2 penalty, the degree-12 polynomial is free to use huge, oscillating weights to pass nearly through every training point (n = 60), yielding a tiny training MSE (0.0152) that memorizes sample noise.
+When evaluated on unseen validation folds, those wild high-degree oscillations produce massive prediction errors (MSE = 10.9599), indicating very low bias but extreme variance.
+At alpha = 1000 (High Bias / Underfitting):
+The heavy L2 penalty shrinks all polynomial coefficients toward zero, collapsing the degree-12 curve into an overly stiff, nearly flat function that cannot capture the true curvature of the data.
+As a result, both training MSE (0.5334) and validation MSE (0.5556) are high and nearly equal, indicating high bias and very low variance.
+
+============== Section D =============
+import numpy as np
+
+def cross_validate(make_model, X, y, k=5, seed=0):
+    X = np.asarray(X, dtype=float)
+    y = np.asarray(y)
+    n_samples = len(X)
+
+    # 1. Shuffle row indices once and split into k nearly equal folds
+    rng = np.random.default_rng(seed)
+    shuffled_indices = rng.permutation(n_samples)
+    folds = np.array_split(shuffled_indices, k)
+
+    scores = np.empty(k, dtype=float)
+
+    for i in range(k):
+        # 2. Construct disjoint validation and training index sets
+        val_idx = folds[i]
+        train_idx = np.concatenate([folds[j] for j in range(k) if j != i])
+
+        X_train, y_train = X[train_idx], y[train_idx]
+        X_val, y_val = X[val_idx], y[val_idx]
+
+        # 3. Standardise using training statistics only (replace zero std with 1)
+        mean = X_train.mean(axis=0)
+        std = X_train.std(axis=0)
+        std_safe = np.where(std == 0, 1.0, std)
+
+        X_train_scaled = (X_train - mean) / std_safe
+        X_val_scaled = (X_val - mean) / std_safe
+
+        # 4. Fit a fresh model and evaluate accuracy on the held-out fold
+        model = make_model()
+        model.fit(X_train_scaled, y_train)
+        y_pred = model.predict(X_val_scaled)
+
+        scores[i] = np.mean(y_pred == y_val)
+
+    return scores
+
+Computing the mean and standard deviation across all of X before the loop causes data leakage.
+

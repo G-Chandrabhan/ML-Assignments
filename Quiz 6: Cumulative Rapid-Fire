@@ -1,0 +1,150 @@
+1. A is (3, 4) and B is (4, 2). What is the shape of A @ B, and what is the shape of B @ A?
+A@B = (3,4)@(4,2)= (3,2)
+B@A= (4,2)@(3,4) = shape mismatch
+
+2. You standardise [2, 4, 6, 8]. Give the mean and the population standard deviation you would subtract and divide by.
+mean = 2+4+6+8 / 4 = 20/4 = 5
+std = √(2-5)²+(4-5)²+(6-5)²+(8-5)² / 4 
+      = √5 = 2.236 
+
+3. A matrix has eigenvalues 5 and 0. Is it invertible, and why?
+No, it is not invertible.
+A matrix is invertible only if all its eigenvalues are non-zero.
+
+4. Name the one thing a correlation of 0.0 does not tell you.
+=>It does not tell you that there is no relationship between the variables.
+There may be a strong non-linear relationship even when correlation is zero.
+
+5. A test is 99% sensitive and 95% specific for a disease with prevalence 1%. A patient tests positive. What is the probability they have the disease?
+
+
+6. For f(x) = 5x², gradient descent diverges above which learning rate?
+ans- gradient of f(x) = 10x 
+x_new = x_old - learning rate * 10x 
+
+7. Mini-batch size goes from 1 to 64. By what factor does the standard error of the gradient estimate fall?
+SE equally praposnal to 1/√n 
+so, 1/√64 =1/8 
+it's falls by factor of 8.
+
+8. Why must a scaler be fitted inside cross-validation rather than before it?
+And - To prevent data leakage.
+
+Weeks 5 to 7: supervised learning and evaluation
+9. Write the closed-form slope for simple linear regression in terms of the deviations from the means.
+slope = ∑ (x_i - x_bar) (y_i - y_bar) 
+           __________________________
+             ∑ (x_i - x_bar)²
+
+10. Least squares guarantees two things about the residuals. Name both.
+Ans-1. The sum of residuals is zero.
+2.The residuals are orthogonal 
+
+11. What does the sigmoid's output mean in logistic regression, and what does its 0.5 threshold assume?
+Ans- its output represents the estimated probability of class 1. 0.5 value is use as threshold value any value >= 0.5 belongs to class 1 and any value <0.5 belongs to class 0.
+
+12. Give the gradient of binary cross-entropy with respect to the pre-activation z.
+Ans- dL/dz = y_hat - y
+
+13. L1 and L2 regularisation: which can set a coefficient exactly to zero, and why?
+Ans- L1 Regularisation (Lasso) 
+it's use abs value of coefficient which create sparsity which mean some weight can become 0.
+
+14. A confusion matrix has TP = 30, FP = 10, FN = 20, TN = 940. Give the precision, the recall and the accuracy.
+precison = TP/TP+FP = 30/30+10 = 30/40= 0.75
+recall = TP/TP+FN = 30/50 = 0.6
+accuracy = TP+TN / TP+TN+FP+FN 
+                = 970 / 1000 = 97 
+
+15. For that same matrix, give the F1 score.
+Ans- F1= 2 * precison * recall /precision + recall 
+            = 2* 0.75 * 0.6 / 0.75+0.6 
+            = 0.667 
+
+16. Name the metric you would report for a problem with 1 positive in 500 rows, and say why not accuracy.
+Ans-Precision-recall AUC (PR-AUC).
+Why?
+The dataset is highly imbalanced.
+Accuracy can be misleading.
+A model predicting every row as negative gets 499/500 = 99.8% accuracy.
+Yet it detects zero positive cases.
+
+Weeks 8 to 9: classifiers and ensembles
+17. Unscaled KNN on age and income scores exactly what income alone scores. Why?
+Ans-Because income has a much larger numerical scale than age.
+KNN uses distance, usually Euclidean distance.
+The income feature dominates the distance calculation.
+Therefore, age has very little influence on the nearest neighbours.
+
+18. Which Naive Bayes assumption is broken by duplicating a feature, and what happens to the predicted probabilities?
+Ans-he conditional independence assumption is violated.
+Naive Bayes assumes features are independent given the class.
+When we duplicate a feature, we effectively count the same evidence twice.
+
+19. In an SVM, which training points determine the decision boundary?
+Ans-Support vectors.
+These are the training points closest to the separating hyperplane.
+
+20. Compute the entropy, in bits, of the label set [A, A, A, B].
+Ans- p(A) = 3/4 ; p(B) = 1/4 
+entropy = -p_A*log2(p_A) - p_B*log2(p_B)
+              = -3/4*log2(3/4) - 1/4*log2(1/4) 
+              = 0.81127812445
+
+21. For that same set, compute the Gini impurity.
+Ans- Gini = 1 -  ∑ p_i²
+                 = 1 - (p_A² + p_B²) 
+                 = 1 - (3/4)² - (1/4)²
+                 = 0.375
+
+22. What share of the rows is left out of a bootstrap sample, for large n?
+Ans-Approximately 36.8% 
+
+23. One of a random forest and a gradient boosting model gets worse with more trees. Which, and why?
+ans- Generally, gradient boosting can get worse with more trees.
+Why?
+Gradient boosting builds trees sequentially.
+Each new tree tries to correct previous errors.
+Too many trees can cause overfitting.
+
+24. MDI feature importance and permutation importance disagree. Which do you trust on a dataset with one high-cardinality continuous feature, and why?
+Ans- Generally, permutation importance.
+
+Weeks 10 to 11: unsupervised learning
+25. Why does k-means inertia always fall as k increases, and what does that mean for the elbow method?
+Ans- Inertia is the sum of squared distances between data points and their cluster centres.
+When k increases:
+More clusters are available.
+Points can be assigned to closer cluster centres.
+Inertia cannot increase because the previous clustering remains a possible solution.
+Therefore, inertia decreases or stays the same.
+
+26. A point has mean distance 2 to its own cluster and 3 to the nearest other. Compute its silhouette score.
+Ans- s = b - a / max(a,b)
+a = average distance to its own cluster = 2
+b = average distance to nearest other cluster = 3
+s= 3-2 / max(2,3) = 1/3 =0.3333
+
+27. PCA on standardised data gives eigenvalues 6, 3, 1. What fraction of the variance do the first two components keep, and what is the reconstruction error if you keep them?
+Ans- Total variance = 6+3+1=10
+first two components= 6+3=9 
+percentage = 9/10 *100 = 90% 
+Reconstruction error
+If expressed as a fraction of total variance, the reconstruction error is 10%.
+
+28. Name two things a t-SNE plot cannot support a claim about.
+ans- 
+
+Weeks 12 to 14: neural networks
+29. A nn.Linear(10, 5) layer: how many parameters, and what is the output shape for a batch of 32?
+ans -PyTorch nn.Linear contains:
+10 input features.
+5 output features.
+5 bias parameters.
+Weight parameters: 10 * 5 = 50 
+Bias parameters: 5 
+Total: 50 + 5 = 55
+Output shape: 5 
+Because there are 32 observations and 5 output neurons.
+
+30. A network on 10 classes starts training with a loss of 2.303. Is that good or bad, and why?
